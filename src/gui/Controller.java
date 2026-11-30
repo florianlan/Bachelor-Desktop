@@ -271,19 +271,23 @@ public class Controller {
      * @param success (0 = diagonal or more than 1 field off; 1 = 1 field off in row or col; 2 = right field; 3 = in (x)mm circle)
      */
     private void showSuccess(int success) {
-        if (!INFO.SHOW_FAILS) return;
-        switch (success) {
-            case 0 -> this.click_field.setStyle("-fx-background-color: #e55d5d; -fx-border-color: #000000");
-            case 1 -> this.click_field.setStyle("-fx-background-color: #eae750; -fx-border-color: #000000");
-            case 2 -> this.click_field.setStyle("-fx-background-color: #c9f2a7; -fx-border-color: #000000");
-            case 3 -> this.click_field.setStyle("-fx-background-color: #91ea50; -fx-border-color: #000000");
+        //neutral confirmation without colors, tap accepted but no hint if right
+        if (!INFO.SHOW_FAILS) {
+            if (success >= 0) this.click_field.setStyle("-fx-background-color: #888888; -fx-border-color: #000000");
+        } else {
+            switch (success) {
+                case 0 -> this.click_field.setStyle("-fx-background-color: #e55d5d; -fx-border-color: #000000");
+                case 1 -> this.click_field.setStyle("-fx-background-color: #eae750; -fx-border-color: #000000");
+                case 2 -> this.click_field.setStyle("-fx-background-color: #c9f2a7; -fx-border-color: #000000");
+                case 3 -> this.click_field.setStyle("-fx-background-color: #91ea50; -fx-border-color: #000000");
+            }
         }
 
         new java.util.Timer().schedule(
             new java.util.TimerTask() {
                 @Override
                 public void run() {
-                    click_field.setStyle("-fx-background-color: #cccccc; -fx-border-color: #000000");
+                    Platform.runLater(() -> click_field.setStyle("-fx-background-color: #cccccc; -fx-border-color: #000000"));
                 }
             }, 500
         );
