@@ -110,7 +110,7 @@ public class Server {
                                 Data.getInstance().setClickDuration(memo.getIntValue(2));
 
                                 //ignore rare case that a negative value is passed
-                                if (Data.getInstance().getUpX() <= 0 || Data.getInstance().getUpY() <= 0) break;
+                                if (Data.getInstance().getUpX() <= 0 || Data.getInstance().getUpY() <= 0) continue;
 
                                 // If moose click on square
                                 Controller ctr = Controller.getInstance();
