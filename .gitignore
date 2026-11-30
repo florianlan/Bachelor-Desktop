@@ -1,0 +1,10 @@
+# personal IDE / plugin settings
+.idea/git_toolbox_prj.xml
+.idea/material_theme_project_new.xml
+.DS_Store
+
+# build output
+out/
+
+# study data (contains participant names)
+csv/
