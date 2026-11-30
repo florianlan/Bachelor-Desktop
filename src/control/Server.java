@@ -144,10 +144,6 @@ public class Server {
                         } else if (memo.getAction().equals(STRINGS.INTRO) && memo.getMode().equals(STRINGS.TEST_ID)) {
                             // Init Test_id (active rows)
                             INFO.TEST_ID = String.valueOf(memo.getIntValue(1));
-                        } else if (memo.getAction().equals(STRINGS.INTRO) && memo.getMode().equals(STRINGS.ROWS_ACTIVE)) {
-                            // Init set active rows
-                            INFO.ACTIVE_ROW_1 = memo.getIntValue(1);
-                            INFO.ACTIVE_ROW_2 = memo.getIntValue(2);
                         }
                         System.out.println(memo);
 

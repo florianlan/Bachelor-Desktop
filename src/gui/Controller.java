@@ -268,14 +268,14 @@ public class Controller {
 
     /**
      * show if success
-     * @param success (0 = closer wrong row; 1 = closer right row; 2 = right row; 3 = in (x)mm circle)
+     * @param success (0 = diagonal or more than 1 field off; 1 = 1 field off in row or col; 2 = right field; 3 = in (x)mm circle)
      */
     private void showSuccess(int success) {
         if (!INFO.SHOW_FAILS) return;
         switch (success) {
             case 0 -> this.click_field.setStyle("-fx-background-color: #e55d5d; -fx-border-color: #000000");
-            case 1 -> this.click_field.setStyle("-fx-background-color: #eaa050; -fx-border-color: #000000");
-            case 2 -> this.click_field.setStyle("-fx-background-color: #eae750; -fx-border-color: #000000");
+            case 1 -> this.click_field.setStyle("-fx-background-color: #eae750; -fx-border-color: #000000");
+            case 2 -> this.click_field.setStyle("-fx-background-color: #c9f2a7; -fx-border-color: #000000");
             case 3 -> this.click_field.setStyle("-fx-background-color: #91ea50; -fx-border-color: #000000");
         }
 
@@ -316,13 +316,8 @@ public class Controller {
         altPressedThisTrial = false;
 
         //new symbol
-        if (row == INFO.ACTIVE_ROW_1) {
-            hori_line.setStartY(0);
-            hori_line.setEndY(0);
-        } else if (row == INFO.ACTIVE_ROW_2) {
-            hori_line.setStartY(lineLength);
-            hori_line.setEndY(lineLength);
-        }
+        hori_line.setStartY((row - 1) * offsetY);
+        hori_line.setEndY((row - 1) * offsetY);
 
         vert_line.setStartX((col - 1) * offsetX);
         vert_line.setEndX((col - 1) * offsetX);
@@ -339,7 +334,7 @@ public class Controller {
     }
 
     private void updateTextField() {
-        int trails = 2 * Data.getInstance().getCols() * INFO.TRIAL_AMOUNT_PER_BLOCK;
+        int trails = Data.getInstance().getRows() * Data.getInstance().getCols() * INFO.TRIAL_AMOUNT_PER_BLOCK;
         lbl_info.setText("Block: " + INFO.BLOCK_NR + "/" + INFO.BLOCK_AMOUNT + "; Trail: " + INFO.TRIAL_NR + "/" + trails);
 
     }

@@ -73,23 +73,15 @@ public class Data {
         int manhattanDistance = manhattanOffCol + manhattanOffRow;
 
         // 3 => in DOT_SIZE_PX circle
-        // 2 => outside circle, but closer then to other circle
-        // 1 => outside row, but closer to right row
-        // 0 => outside row and closer to wrong row
+        // 2 => right field, but outside circle
+        // 1 => wrong field, but only 1 field off (right row or right col)
+        // 0 => wrong field, diagonal or more than 1 field off
         int successType = -1;
 
         if (actualX == expectedX && actualY == expectedY) {
             successType = euclidDistance < INFO.DOT_SIZE_PX ? 3 : 2;
         } else {
-            int wrongYPixel;
-            if (expectedY == INFO.ACTIVE_ROW_1) {
-                wrongYPixel = (int) (INFO.ACTIVE_ROW_2 * fieldY - fieldY/2);
-            } else {
-                wrongYPixel = (int) (INFO.ACTIVE_ROW_1 * fieldY - fieldY/2);
-            }
-            int halfDistanceActiveRows = Math.abs(wrongYPixel - expectedYPixel) / 2;
-            System.out.println(wrongYPixel + "," + expectedYPixel + "," + halfDistanceActiveRows);
-            successType = Math.abs(pixOffY) < halfDistanceActiveRows ? 1 : 0;
+            successType = manhattanDistance == 1 ? 1 : 0;
         }
 
         // click duration too long

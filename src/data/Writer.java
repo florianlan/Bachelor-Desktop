@@ -47,7 +47,7 @@ public class Writer {
 
         //TODO: check how to do it with existing file or not
 //        if (!file.exists()) {
-            String str = "ParticipantID,TestID,BlockAmount,TrialAmountPerBlock,ActiveRow1,ActiveRow2," +
+            String str = "ParticipantID,TestID,BlockAmount,TrialAmountPerBlock," +
                     "DotSizePx,BreakTime,ShowSymbols,ShowLines,ShowFails,NrRows,NrCols,SizeXTotal,SizeYTotal," +
                     "SizeXField,SizeYField;\n";
             configWriter.write(str);
@@ -57,7 +57,7 @@ public class Writer {
 //        }
 
         str = INFO.PARTICIPANT_ID + "," + INFO.TEST_ID + "," + INFO.BLOCK_AMOUNT + "," +
-                INFO.TRIAL_AMOUNT_PER_BLOCK + "," + INFO.ACTIVE_ROW_1 + "," + INFO.ACTIVE_ROW_2 + "," +
+                INFO.TRIAL_AMOUNT_PER_BLOCK + "," +
                 INFO.DOT_SIZE_PX + "," + INFO.BREAK_TIME + "," + INFO.SHOW_SYMBOLS + "," + INFO.SHOW_LINES + "," +
                 INFO.SHOW_FAILS + "," + INFO.NR_ROWS + "," + INFO.NR_COLS + "," + INFO.SIZE_X_TOTAL + "," +
                 INFO.SIZE_Y_TOTAL + "," + (INFO.SIZE_X_TOTAL / INFO.NR_ROWS) + "," +

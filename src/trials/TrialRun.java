@@ -1,7 +1,6 @@
 package trials;
 
 import data.Data;
-import tools.TrialInfo.INFO;
 
 import java.util.*;
 
@@ -15,9 +14,10 @@ public class TrialRun {
      */
     private TrialRun() {
         trialList = new ArrayList<>();
-        for (int i = 1; i <= Data.getInstance().getCols(); i++) {
-            trialList.add(new Trial(INFO.ACTIVE_ROW_1, i));
-            trialList.add(new Trial(INFO.ACTIVE_ROW_2, i));
+        for (int i = 1; i <= Data.getInstance().getRows(); i++) {
+            for (int j = 1; j <= Data.getInstance().getCols(); j++) {
+                trialList.add(new Trial(i, j));
+            }
         }
     }
 

@@ -15,8 +15,6 @@ public class TrialInfo {
         public static int BLOCK_NR = 1;
         public static int TRIAL_NR = 0;
         public static String TRIAL_ID = "";
-        public static int ACTIVE_ROW_1 = 0;
-        public static int ACTIVE_ROW_2 = 0;
         public static int DOT_SIZE_PX = 0;
         public static boolean SHOW_SYMBOLS = false;
         public static boolean SHOW_LINES = false;
