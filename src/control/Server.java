@@ -99,8 +99,8 @@ public class Server {
                         } else if (memo.getAction().equals(STRINGS.EVENT) && memo.getMode().equals(STRINGS.TAP)) {
                             Data.getInstance().setEndMilliSec(System.currentTimeMillis()); //for time measurement
 
-                            if (Controller.getInstance().isHovered()) {
-                                System.out.println("click and hovered");
+                            if (Controller.getInstance().isAltActive()) {
+                                System.out.println("click and alt active");
                                 // New click on GRID
                                 String[] click = memo.getStrValue(1).split(",");
                                 Data.getInstance().setDownX(Integer.parseInt(click[0]));

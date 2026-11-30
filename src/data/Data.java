@@ -64,7 +64,7 @@ public class Data {
         int pixOffY = upY - expectedYPixel;
         double euclidDistance = Math.sqrt(Math.pow(pixOffY, 2) + Math.pow(pixOffX, 2));
 
-        //trialTime from hover to click
+        //trialTime from first alt press to click
         int trialTime = (int) (endMilliSec - startMilliSec);
 
         //manhattan calculations

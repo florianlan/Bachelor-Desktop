@@ -20,7 +20,11 @@ import java.util.Timer;
 import java.util.TimerTask;
 
 public class Controller {
-    private boolean hovered;
+    private volatile boolean altActive;
+    private boolean altDown;
+    private boolean altPressedThisTrial;
+    private boolean newTrialPending; //next trial starts with alt release after a tap
+
     private Timer timer;
     private int breakTimeLeft;
 
@@ -69,14 +73,40 @@ public class Controller {
 
     }
 
-    @FXML
-    void btnHover(MouseEvent event) {
-        if (!hori_line.isVisible() && !vert_line.isVisible()) Data.getInstance().setStartMilliSec(System.currentTimeMillis());
+    /**
+     * left alt pressed, show symbol and accept taps
+     */
+    public void keyAltPressed() {
+        if (altDown) return; //ignore repeated events while holding alt
+        altDown = true;
+        if (!click_field.isVisible() || click_field.isDisabled()) return;
+
+        //time measurement starts with first alt press of the trial
+        if (!altPressedThisTrial) {
+            Data.getInstance().setStartMilliSec(System.currentTimeMillis());
+            altPressedThisTrial = true;
+        }
 
         hori_line.setVisible(true);
         vert_line.setVisible(true);
-        hovered = true;
+        altActive = true;
+    }
 
+    /**
+     * left alt released (or window lost focus), hide symbol again
+     * no fail, time keeps running
+     */
+    public void keyAltReleased() {
+        altDown = false;
+        hori_line.setVisible(false);
+        vert_line.setVisible(false);
+        altActive = false;
+
+        //new position and task only now, so the feedback stays visible
+        if (newTrialPending) {
+            newTrialPending = false;
+            startNewTrial();
+        }
     }
 
     @FXML
@@ -98,7 +128,7 @@ public class Controller {
 
             hori_line.setVisible(false);
             vert_line.setVisible(false);
-            hovered = false;
+            altActive = false;
 
             //setting up Trial Run
             TrialRun.getInstance();
@@ -125,7 +155,7 @@ public class Controller {
 
         hori_line.setVisible(false);
         vert_line.setVisible(false);
-        hovered = false;
+        altActive = false;
 
         INFO.TRIAL_NR = 0;
         INFO.BLOCK_NR++;
@@ -150,6 +180,12 @@ public class Controller {
      */
     public void onCheck(int success) {
         if (success == -10) return;
+
+        //hide symbol after tap, next symbol only with new alt press
+        altActive = false;
+        hori_line.setVisible(false);
+        vert_line.setVisible(false);
+
         // ClickDuration too long
         if (success == -1) {
             click_error.setText("You had your finger too long on the screen");
@@ -173,7 +209,12 @@ public class Controller {
                 trialRun.removeTrial(trialRun.getActualTrial());
             }
         }
-        startNewTrial();
+        //alt already released before the tap was checked
+        if (altDown) {
+            newTrialPending = true;
+        } else {
+            startNewTrial();
+        }
     }
 
     /**
@@ -252,8 +293,8 @@ public class Controller {
     /**
      * Getter
      */
-    public boolean isHovered() {
-        return hovered;
+    public boolean isAltActive() {
+        return altActive;
     }
 
     public void setExercise(int row, int col) {
@@ -266,11 +307,13 @@ public class Controller {
         if (random.nextFloat() > 0.7f) {
             click_field.setLayoutX(random.nextInt((int) test_area.getWidth() - 100));
             click_field.setLayoutY(random.nextInt((int) test_area.getHeight() - 100));
-            //set lines invisible
-            hori_line.setVisible(false);
-            vert_line.setVisible(false);
-            hovered = false;
         }
+
+        //symbol hidden until left alt is pressed
+        hori_line.setVisible(false);
+        vert_line.setVisible(false);
+        altActive = false;
+        altPressedThisTrial = false;
 
         //new symbol
         if (row == INFO.ACTIVE_ROW_1) {
@@ -292,8 +335,6 @@ public class Controller {
         INFO.TRIAL_NR++;
         INFO.TRIAL_ID = row + "" + col;
         updateTextField();
-
-        Data.getInstance().setStartMilliSec(System.currentTimeMillis());
 
     }
 

@@ -18,7 +18,7 @@
          </children>
       </StackPane>
       <Label fx:id="lbl_info" layoutX="21.0" layoutY="14.0" prefHeight="33.0" prefWidth="562.0" text="Trial X/Y" textAlignment="CENTER" visible="false" />
-      <Pane id="click_field" fx:id="click_field" disable="true" layoutX="117.0" layoutY="91.0" onMouseClicked="#btnClicked" onMouseEntered="#btnHover" onMouseExited="#btnHoverExit" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #cccccc; -fx-border-color: #000000;" visible="false">
+      <Pane id="click_field" fx:id="click_field" disable="true" layoutX="117.0" layoutY="91.0" onMouseClicked="#btnClicked" onMouseExited="#btnHoverExit" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #cccccc; -fx-border-color: #000000;" visible="false">
          <opaqueInsets>
             <Insets />
          </opaqueInsets>
